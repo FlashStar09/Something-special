@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffc3a0, #ffafbd);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+/* Animated background */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease-in-out;
+    color: white;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* Buttons */
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.open-btn {
+    background: white;
+    color: #ff4d6d;
+}
+
+.open-btn:hover {
+    transform: scale(1.05);
+    background: #ffe6f0;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    display: none;
+    animation: popUp 0.4s ease forwards;
+}
+
+.popup h2 {
+    color: #ff4d6d;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ddd;
+}
+
+/* Second Page */
+.second-page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.big-heart {
+    font-size: 90px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.love-note {
+    margin-top: 20px;
+    font-size: 18px;
+    max-width: 320px;
+}
+
+/* Floating Hearts */
+.floating-heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 7s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popUp {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile Tweaks */
+@media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    .love-note { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="firstPage">
+    <h1>Hi My Love 💕</h1>
+    <p class="subtitle">I have something special for you...</p>
+    <button class="btn open-btn" onclick="startExperience()">Open 💌</button>
+</div>
+
+<div class="popup" id="popup">
+    <h2>Will You Be My Valentine? 💖</h2>
+    <div style="margin-top:20px;">
+        <button class="btn yes" onclick="goToSecondPage()">Yes 🥰</button>
+        <button class="btn no" id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<div class="second-page" id="secondPage">
+    <div class="big-heart">❤️</div>
+    <div class="love-note">
+        You are my favorite person,<br>
+        my happiness, my safe place 💕<br><br>
+        Every moment with you feels magical ✨<br>
+        Happy Valentine’s Day, my love 💖
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function startExperience() {
+    music.volume = 0;
+    music.play();
+    fadeInMusic();
+    document.getElementById("popup").style.display = "block";
+}
+
+function fadeInMusic() {
+    let vol = 0;
+    const interval = setInterval(() => {
+        if (vol < 0.5) {
+            vol += 0.05;
+            music.volume = vol;
+        } else {
+            clearInterval(interval);
+        }
+    }, 200);
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function goToSecondPage() {
+    document.getElementById("firstPage").style.display = "none";
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("secondPage").style.display = "flex";
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
